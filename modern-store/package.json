@@ -1,0 +1,99 @@
+{
+  "name": "modern-store",
+  "version": "0.0.4",
+  "description": "A simple and easy-to-use react state management library",
+  "keywords": [
+    "react",
+    "state management",
+    "store",
+    "react store",
+    "react state management",
+    "react state",
+    "react state store",
+    "react model",
+    "react-model-store"
+  ],
+  "homepage": "https://curry.github.io/modern-store",
+  "license": "MIT",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "father build",
+    "build:watch": "father dev",
+    "change:version": "pnpm changeset && changeset version && pnpm build && pnpm lint",
+    "dev": "dumi dev",
+    "docs:build": "dumi build",
+    "docs:preview": "dumi preview",
+    "doctor": "father doctor",
+    "lint": "npm run lint:es",
+    "lint:css": "stylelint --fix \"{src,test}/**/*.{css,less}\"",
+    "lint:es": "eslint --fix \"{src,test}/**/*.{js,jsx,ts,tsx}\"",
+    "login:repository": "sh scripts/pnpm-login.sh",
+    "prepare": "husky install && dumi setup",
+    "release": "pnpm login:repository && changeset publish && git push origin --tags",
+    "start": "npm run dev"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  },
+  "lint-staged": {
+    "*.{md,json}": [
+      "prettier --write --no-error-on-unmatched-pattern"
+    ],
+    "*.{css,less}": [
+      "stylelint --fix",
+      "prettier --write"
+    ],
+    "*.{js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --parser=typescript --write"
+    ]
+  },
+  "dependencies": {
+    "@changesets/cli": "^2.29.4",
+    "use-sync-external-store": "^1.5.0"
+  },
+  "devDependencies": {
+    "@babel/runtime": "^7.27.1",
+    "@commitlint/cli": "^17.1.2",
+    "@commitlint/config-conventional": "^17.1.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "@types/use-sync-external-store": "^1.5.0",
+    "@umijs/lint": "^4.0.0",
+    "ahooks": "^3.8.4",
+    "antd": "^5.25.1",
+    "dumi": "^2.4.13",
+    "dumi-theme-antd-style": "^0.31.1",
+    "eslint": "^8.23.0",
+    "father": "^4.1.0",
+    "husky": "^8.0.1",
+    "immer": "^10.1.1",
+    "lint-staged": "^16.0.0",
+    "prettier": "^3.5.3",
+    "prettier-plugin-organize-imports": "^4.1.0",
+    "prettier-plugin-packagejson": "^2.5.12",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "stylelint": "^14.9.1"
+  },
+  "peerDependencies": {
+    "react": ">=16.9.0",
+    "react-dom": ">=16.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "authors": [
+    "zzengcurry@gmail.com"
+  ]
+}

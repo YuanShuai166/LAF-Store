@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "declaration": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "jsx": "react",
+    "baseUrl": "./",
+    "paths": {
+      "@@/*": [".dumi/tmp/*"],
+      "modern-store": ["src"],
+      "modern-store/*": ["src/*", "*"]
+    }
+  },
+  "include": [".dumirc.ts", "src/**/*", ".dumi/app.tsx"]
+}
